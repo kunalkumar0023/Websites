@@ -1,0 +1,1494 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apna Cafe | Restaurant & Cafe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f3faf5;
+    color:#183b2a;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 7%;
+    background:rgba(243,250,245,.85);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(40,100,65,.1);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#276749;
+}
+
+.logo span{
+    color:#86b98d;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#214d34;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#6aa878;
+}
+
+.cart-btn{
+    border:none;
+    background:#376f4b;
+    color:white;
+    padding:11px 18px;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    padding:150px 7% 80px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+    background:
+        radial-gradient(circle at 80% 30%,#cfead5 0,transparent 35%),
+        #f3faf5;
+}
+
+.hero-text{
+    max-width:600px;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 16px;
+    background:#dcefe0;
+    color:#376f4b;
+    border-radius:30px;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(45px,6vw,80px);
+    line-height:1.05;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:#75a97d;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.8;
+    color:#557060;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.primary-btn,
+.secondary-btn{
+    padding:14px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.primary-btn{
+    background:#376f4b;
+    color:white;
+}
+
+.primary-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(55,111,75,.25);
+}
+
+.secondary-btn{
+    border:1px solid #6d9f78;
+    color:#376f4b;
+}
+
+.secondary-btn:hover{
+    background:#dcefe0;
+}
+
+/* 3D FOOD */
+
+.hero-food{
+    width:420px;
+    height:420px;
+    position:relative;
+    perspective:1000px;
+}
+
+.food-circle{
+    width:360px;
+    height:360px;
+    border-radius:50%;
+    background:#d6ebda;
+    position:absolute;
+    top:30px;
+    left:30px;
+    box-shadow:
+        20px 20px 50px rgba(42,80,50,.18),
+        inset -10px -10px 30px rgba(70,110,80,.1);
+    animation:float 5s ease-in-out infinite;
+}
+
+.food-emoji{
+    position:absolute;
+    font-size:190px;
+    top:80px;
+    left:95px;
+    filter:drop-shadow(15px 20px 15px rgba(0,0,0,.18));
+    transform:rotate(-8deg);
+    animation:rotateFood 8s linear infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-20px)}
+}
+
+@keyframes rotateFood{
+    0%{transform:rotate(-8deg)}
+    50%{transform:rotate(8deg)}
+    100%{transform:rotate(-8deg)}
+}
+
+/* ================= SECTION ================= */
+
+section{
+    padding:90px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#66806e;
+}
+
+/* ================= MENU ================= */
+
+.categories{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.category-btn{
+    padding:10px 20px;
+    border:1px solid #bdd8c3;
+    background:white;
+    border-radius:25px;
+    cursor:pointer;
+    color:#376f4b;
+}
+
+.category-btn.active,
+.category-btn:hover{
+    background:#376f4b;
+    color:white;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.food-card{
+    background:white;
+    padding:18px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(36,76,48,.08);
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.food-card:hover{
+    transform:translateY(-10px) rotateX(2deg);
+    box-shadow:0 20px 45px rgba(36,76,48,.15);
+}
+
+.food-image{
+    height:180px;
+    background:#e6f3e8;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:100px;
+    margin-bottom:18px;
+}
+
+.food-card h3{
+    margin-bottom:7px;
+}
+
+.food-card p{
+    font-size:13px;
+    color:#789080;
+    min-height:40px;
+}
+
+.food-bottom{
+    margin-top:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.price{
+    font-size:20px;
+    font-weight:700;
+    color:#376f4b;
+}
+
+.add-btn{
+    border:none;
+    background:#d8ebdc;
+    color:#376f4b;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    font-size:22px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.add-btn:hover{
+    background:#376f4b;
+    color:white;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    background:#e6f3e8;
+}
+
+.about-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about-card{
+    background:white;
+    padding:35px;
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(36,76,48,.08);
+}
+
+.about-card h3{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.about-card p{
+    color:#657c6d;
+    line-height:1.8;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.feature{
+    padding:25px;
+    background:white;
+    border-radius:20px;
+    text-align:center;
+}
+
+.feature span{
+    font-size:35px;
+}
+
+/* ================= BOOKING ================= */
+
+.booking{
+    background:#f3faf5;
+}
+
+.booking-container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    box-shadow:0 20px 50px rgba(36,76,48,.1);
+}
+
+.booking-form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.input-group label{
+    font-weight:600;
+}
+
+.input-group input,
+.input-group select{
+    padding:14px;
+    border:1px solid #c8ddcd;
+    border-radius:12px;
+    outline:none;
+    font-family:inherit;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.book-btn{
+    grid-column:1/-1;
+    padding:15px;
+    background:#376f4b;
+    color:white;
+    border:none;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ================= LOCATION ================= */
+
+.location-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.location-card{
+    background:#e3f1e6;
+    padding:35px;
+    border-radius:25px;
+}
+
+.location-card h3{
+    margin-bottom:15px;
+}
+
+.location-card p{
+    line-height:2;
+    color:#5e7565;
+}
+
+.map{
+    min-height:320px;
+    border-radius:25px;
+    overflow:hidden;
+    background:#d8ebdc;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+}
+
+.map a{
+    color:#376f4b;
+    font-weight:600;
+}
+
+/* ================= CART ================= */
+
+.cart-panel{
+    position:fixed;
+    top:0;
+    right:-450px;
+    width:400px;
+    max-width:90%;
+    height:100vh;
+    background:white;
+    z-index:2000;
+    padding:30px;
+    box-shadow:-10px 0 40px rgba(0,0,0,.15);
+    transition:.4s;
+    overflow-y:auto;
+}
+
+.cart-panel.open{
+    right:0;
+}
+
+.cart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.close-cart{
+    border:none;
+    background:#edf5ef;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #e3eee5;
+}
+
+.cart-controls button{
+    border:none;
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    cursor:pointer;
+    background:#dcefe0;
+}
+
+.cart-total{
+    margin-top:30px;
+    padding-top:20px;
+    border-top:2px solid #dcefe0;
+    display:flex;
+    justify-content:space-between;
+    font-size:20px;
+    font-weight:700;
+}
+
+.checkout{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    background:#376f4b;
+    color:white;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#214d34;
+    color:white;
+    padding:50px 7%;
+}
+
+.footer-content{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:40px;
+}
+
+footer p{
+    color:#c4d9c9;
+    line-height:1.8;
+}
+
+footer a{
+    color:#c4d9c9;
+    text-decoration:none;
+    display:block;
+    margin:8px 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:800px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .hero-food{
+        transform:scale(.8);
+        margin-top:-30px;
+    }
+
+    .about-container,
+    .location-container{
+        grid-template-columns:1fr;
+    }
+
+    .booking-form{
+        grid-template-columns:1fr;
+    }
+
+    .full,
+    .book-btn{
+        grid-column:auto;
+    }
+
+    .footer-content{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+    <div class="logo">Kunal <span>Cafe</span> ☕</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#booking">Book Table</a></li>
+        <li><a href="#location">Location</a></li>
+    </ul>
+
+    <button class="cart-btn" onclick="openCart()">
+        🛒 Cart <span id="cartCount">0</span>
+    </button>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <span class="badge">🌿 Fresh • Delicious • Local</span>
+
+        <h1>
+            Taste the <span>Apna</span> Feeling.
+        </h1>
+
+        <p>
+            Welcome to Apna Cafe — your cozy destination for delicious
+            food, refreshing drinks and memorable moments in Patna.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#menu" class="primary-btn">
+                Explore Menu →
+            </a>
+
+            <a href="#booking" class="secondary-btn">
+                Book Your Table
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-food">
+
+        <div class="food-circle"></div>
+
+        <div class="food-emoji">
+            🍕
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MENU ================= -->
+
+<section id="menu">
+
+    <div class="section-title">
+
+        <h2>Our Menu</h2>
+
+        <p>
+            Delicious food made with love ❤️
+        </p>
+
+    </div>
+
+
+    <div class="categories">
+
+        <button class="category-btn active" onclick="filterMenu('all',this)">
+            All
+        </button>
+
+        <button class="category-btn" onclick="filterMenu('pizza',this)">
+            🍕 Pizza
+        </button>
+
+        <button class="category-btn" onclick="filterMenu('burger',this)">
+            🍔 Burger
+        </button>
+
+        <button class="category-btn" onclick="filterMenu('indian',this)">
+            🍛 Indian
+        </button>
+
+        <button class="category-btn" onclick="filterMenu('drinks',this)">
+            ☕ Drinks
+        </button>
+
+        <button class="category-btn" onclick="filterMenu('dessert',this)">
+            🍰 Dessert
+        </button>
+
+    </div>
+
+
+    <div class="menu-grid" id="menuGrid">
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about">
+
+    <div class="section-title">
+
+        <h2>Why Kunal Cafe?</h2>
+
+        <p>More than food — it's an experience.</p>
+
+    </div>
+
+
+    <div class="about-container">
+
+        <div class="about-card">
+
+            <h3>Made For Your Moments ❤️</h3>
+
+            <p>
+                Kuna Cafe is designed for friends, families,
+                couples and food lovers. Whether you want a quick
+                coffee, lunch with friends or a special celebration,
+                we are ready to make your moment special.
+            </p>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature">
+                <span>🍽️</span>
+                <h4>Fresh Food</h4>
+                <p>Freshly prepared meals.</p>
+            </div>
+
+            <div class="feature">
+                <span>⚡</span>
+                <h4>Fast Service</h4>
+                <p>Quick & friendly service.</p>
+            </div>
+
+            <div class="feature">
+                <span>💚</span>
+                <h4>Cozy Place</h4>
+                <p>Perfect atmosphere.</p>
+            </div>
+
+            <div class="feature">
+                <span>🎉</span>
+                <h4>Special Events</h4>
+                <p>Celebrate your moments.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BOOKING ================= -->
+
+<section class="booking" id="booking">
+
+    <div class="section-title">
+
+        <h2>Book Your Table</h2>
+
+        <p>
+            Choose your date, time and number of guests.
+        </p>
+
+    </div>
+
+
+    <div class="booking-container">
+
+        <form class="booking-form" onsubmit="bookTable(event)">
+
+            <div class="input-group">
+
+                <label>Your Name</label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Date</label>
+
+                <input
+                    type="date"
+                    id="bookingDate"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Time</label>
+
+                <input
+                    type="time"
+                    id="bookingTime"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Guests</label>
+
+                <select id="guests">
+
+                    <option>1 Person</option>
+                    <option>2 People</option>
+                    <option>3 People</option>
+                    <option>4 People</option>
+                    <option>5 People</option>
+                    <option>6 People</option>
+                    <option>7+ People</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Occasion</label>
+
+                <select id="occasion">
+
+                    <option>Normal Visit</option>
+                    <option>Birthday 🎂</option>
+                    <option>Date ❤️</option>
+                    <option>Anniversary 💍</option>
+                    <option>Party 🎉</option>
+
+                </select>
+
+            </div>
+
+
+            <button class="book-btn">
+                Confirm Table Booking
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LOCATION ================= -->
+
+<section id="location">
+
+    <div class="section-title">
+
+        <h2>Find Apna Cafe</h2>
+
+        <p>Come visit us in Patna City.</p>
+
+    </div>
+
+
+    <div class="location-container">
+
+        <div class="location-card">
+
+            <h3>📍 Our Address</h3>
+
+            <p>
+                <strong>Apna Cafe</strong><br>
+                Begampur, Patna City,<br>
+                Patna, Bihar, India
+            </p>
+
+            <br>
+
+            <p>
+                📞 <strong>9142581674</strong>
+            </p>
+
+            <br>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=Begampur+Patna+City+Patna+Bihar"
+                target="_blank"
+                class="primary-btn"
+            >
+                Open in Google Maps
+            </a>
+
+        </div>
+
+
+        <div class="map">
+
+            <div>
+
+                <div style="font-size:60px;">📍</div>
+
+                <h3>Apna Cafe</h3>
+
+                <p>
+                    Begampur, Patna City, Patna
+                </p>
+
+                <br>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Begampur+Patna+City+Patna+Bihar"
+                    target="_blank"
+                >
+                    Search Location on Google Maps →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h2>ApnaCafe ☕</h2>
+
+            <br>
+
+            <p>
+                Delicious food, refreshing drinks and
+                unforgettable moments.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <br>
+
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#booking">Book Table</a>
+            <a href="#location">Location</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>Contact</h3>
+
+            <br>
+
+            <p>
+                📍 Begampur, Patna City
+            </p>
+
+            <p>
+                📞 9142581674
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= CART PANEL ================= -->
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+
+        <h2>Your Cart 🛒</h2>
+
+        <button class="close-cart" onclick="closeCart()">
+            ✕
+        </button>
+
+    </div>
+
+
+    <div id="cartItems">
+
+        <p>Your cart is empty.</p>
+
+    </div>
+
+
+    <div class="cart-total">
+
+        <span>Total</span>
+
+        <span>
+            ₹<span id="cartTotal">0</span>
+        </span>
+
+    </div>
+
+
+    <button class="checkout" onclick="checkout()">
+        Place Order
+    </button>
+
+</div>
+
+
+<script>
+
+/* ================= MENU DATA ================= */
+
+const menu = [
+
+{
+    id:1,
+    name:"Corn Pizza",
+    category:"pizza",
+    price:249,
+    emoji:"🍕",
+    description:"Classic cheese & tomato pizza."
+},
+
+{
+    id:2,
+    name:"Onion Pizza",
+    category:"pizza",
+    price:329,
+    emoji:"🍕",
+    description:"Fresh vegetables with cheese."
+},
+
+{
+    id:3,
+    name:"Cheese Burger",
+    category:"burger",
+    price:199,
+    emoji:"🍔",
+    description:"Juicy burger with melted cheese."
+},
+
+{
+    id:4,
+    name:"Paneer Burger",
+    category:"burger",
+    price:219,
+    emoji:"🍔",
+    description:"Crispy paneer patty burger."
+},
+
+{
+    id:5,
+    name:"Veg Biryani",
+    category:"indian",
+    price:199,
+    emoji:"🍛",
+    description:"Aromatic rice with vegetables."
+},
+
+{
+    id:6,
+    name:"Paneer Tikka",
+    category:"indian",
+    price:249,
+    emoji:"🍢",
+    description:"Grilled paneer with spices."
+},
+
+{
+    id:7,
+    name:"Masala Chai",
+    category:"drinks",
+    price:59,
+    emoji:"☕",
+    description:"Hot Indian masala tea."
+},
+
+{
+    id:8,
+    name:"Cold Coffee",
+    category:"drinks",
+    price:129,
+    emoji:"🥤",
+    description:"Creamy chilled coffee."
+},
+
+{
+    id:9,
+    name:"Chocolate Cake",
+    category:"dessert",
+    price:149,
+    emoji:"🍰",
+    description:"Rich chocolate cake."
+},
+
+{
+    id:10,
+    name:"Brownie",
+    category:"dessert",
+    price:129,
+    emoji:"🍫",
+    description:"Soft chocolate brownie."
+},
+
+{
+    id:11,
+    name:"French Fries",
+    category:"burger",
+    price:99,
+    emoji:"🍟",
+    description:"Crispy golden fries."
+},
+
+{
+    id:12,
+    name:"Pasta Alfredo",
+    category:"indian",
+    price:229,
+    emoji:"🍝",
+    description:"Creamy white sauce pasta."
+}
+
+];
+
+
+let cart = [];
+
+
+/* ================= DISPLAY MENU ================= */
+
+function displayMenu(items = menu){
+
+    const grid = document.getElementById("menuGrid");
+
+    grid.innerHTML = "";
+
+    items.forEach(item => {
+
+        grid.innerHTML += `
+
+        <div class="food-card">
+
+            <div class="food-image">
+                ${item.emoji}
+            </div>
+
+            <h3>${item.name}</h3>
+
+            <p>${item.description}</p>
+
+            <div class="food-bottom">
+
+                <span class="price">
+                    ₹${item.price}
+                </span>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart(${item.id})"
+                >
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+displayMenu();
+
+
+/* ================= FILTER ================= */
+
+function filterMenu(category,button){
+
+    document.querySelectorAll(".category-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    if(category === "all"){
+        displayMenu(menu);
+    }
+    else{
+        displayMenu(
+            menu.filter(item => item.category === category)
+        );
+    }
+
+}
+
+
+/* ================= CART ================= */
+
+function addToCart(id){
+
+    const item = menu.find(x => x.id === id);
+
+    const existing = cart.find(x => x.id === id);
+
+    if(existing){
+        existing.qty++;
+    }
+    else{
+
+        cart.push({
+            ...item,
+            qty:1
+        });
+
+    }
+
+    updateCart();
+
+}
+
+
+function updateCart(){
+
+    const container = document.getElementById("cartItems");
+
+    container.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    if(cart.length === 0){
+
+        container.innerHTML =
+            "<p>Your cart is empty.</p>";
+
+    }
+
+
+    cart.forEach(item => {
+
+        total += item.price * item.qty;
+
+        count += item.qty;
+
+        container.innerHTML += `
+
+        <div class="cart-item">
+
+            <div>
+
+                <strong>${item.emoji} ${item.name}</strong>
+
+                <br>
+
+                ₹${item.price} × ${item.qty}
+
+            </div>
+
+            <div class="cart-controls">
+
+                <button onclick="changeQty(${item.id},-1)">
+                    -
+                </button>
+
+                <button onclick="changeQty(${item.id},1)">
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+
+    document.getElementById("cartTotal").innerText = total;
+
+    document.getElementById("cartCount").innerText = count;
+
+}
+
+
+function changeQty(id,value){
+
+    const item = cart.find(x => x.id === id);
+
+    if(!item) return;
+
+    item.qty += value;
+
+    if(item.qty <= 0){
+
+        cart = cart.filter(x => x.id !== id);
+
+    }
+
+    updateCart();
+
+}
+
+
+function openCart(){
+
+    document
+        .getElementById("cartPanel")
+        .classList.add("open");
+
+}
+
+
+function closeCart(){
+
+    document
+        .getElementById("cartPanel")
+        .classList.remove("open");
+
+}
+
+
+/* ================= CHECKOUT ================= */
+
+function checkout(){
+
+    if(cart.length === 0){
+
+        alert("Please add something to your cart first.");
+
+        return;
+
+    }
+
+    let message =
+        "Hello Apna Cafe! I want to place an order:%0A%0A";
+
+    cart.forEach(item => {
+
+        message +=
+            `${item.name} x ${item.qty} = ₹${item.price * item.qty}%0A`;
+
+    });
+
+
+    const total =
+        cart.reduce(
+            (sum,item) =>
+            sum + item.price * item.qty,
+            0
+        );
+
+
+    message += `%0ATotal: ₹${total}`;
+
+    const phone = "919142581674";
+
+    window.open(
+        `https://wa.me/${phone}?text=${message}`,
+        "_blank"
+    );
+
+}
+
+
+/* ================= BOOKING ================= */
+
+function bookTable(event){
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("customerName").value;
+
+    const phone =
+        document.getElementById("customerPhone").value;
+
+    const date =
+        document.getElementById("bookingDate").value;
+
+    const time =
+        document.getElementById("bookingTime").value;
+
+    const guests =
+        document.getElementById("guests").value;
+
+    const occasion =
+        document.getElementById("occasion").value;
+
+
+    const message =
+
+`Hello Apna Cafe!%0A%0A
+I want to book a table.%0A%0A
+Name: ${name}%0A
+Phone: ${phone}%0A
+Date: ${date}%0A
+Time: ${time}%0A
+Guests: ${guests}%0A
+Occasion: ${occasion}`;
+
+
+    const cafePhone = "919142581674";
+
+
+    window.open(
+        `https://wa.me/${cafePhone}?text=${message}`,
+        "_blank"
+    );
+
+}
+
+
+/* ================= DATE RESTRICTION ================= */
+
+const today =
+    new Date().toISOString().split("T")[0];
+
+document
+    .getElementById("bookingDate")
+    .setAttribute("min",today);
+
+
+</script>
+
+</body>
+</html>
+```
